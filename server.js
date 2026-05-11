@@ -21,10 +21,26 @@ let confessions = [
 // ==========================================
 
 // Task 1: Write the GET route here
-
+app.get('/api/confessions', (req, res) => {
+    res.json(confessions);
+});
 
 // Task 2: Write the POST route here
+app.post('/api/confessions', (req, res) => {
+    const { alias, secretText } = req.body;
 
+    if (!alias || !secretText) {
+        return res.status(400).json({ error: "Required: Alias and Secret Text" });
+    }
+    
+    confessions.push({
+        id: Date.now(),
+        alias: alias,
+        secretText: secretText
+    });
+
+    res.status(201).json({ message: "Confession Posted Successfully" });
+});
 
 // ==========================================
 
